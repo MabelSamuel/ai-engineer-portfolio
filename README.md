@@ -1,32 +1,58 @@
 # Mabel Samuel — AI Engineering Portfolio
 
-A responsive, standalone portfolio built with HTML, CSS, and vanilla JavaScript.
+A responsive, single-page portfolio built with plain HTML, CSS, and vanilla JavaScript. No build step, no dependencies.
+
+**Live site:** [mabelsamuel.github.io/ai-engineer-portfolio](https://mabelsamuel.github.io/ai-engineer-portfolio/)
+
+## What's on the page
+- **Hero**: introduction, portrait, and GitHub / LinkedIn links
+- **About Me**: software engineering background and the current move into AI engineering
+- **Skills & Learning**: software engineering, AI engineering, and responsible AI
+- **Projects**
+  - **DocuChat**: a RAG backend for asking questions about your own documents ([repo](https://github.com/MabelSamuel/docuchat))
+  - **AI-Powered Task Management**: a team concept that turns natural-language requests into structured tasks ([repo](https://github.com/MabelSamuel/tasklume))
+- **Principles**: how I approach building with AI
+- **Contact**: GitHub, LinkedIn, and a downloadable CV
 
 ## Files
-- `index.html` — content and structure
-- `style.css` — responsive visual styling
-- `script.js` — mobile navigation and configurable links
+| File | Purpose |
+| --- | --- |
+| `index.html` | Page content and structure |
+| `style.css` | Responsive styling |
+| `script.js` | Mobile navigation, footer year, and external links |
+| `Mabel_Samuel_AI_Backend_Engineer.pdf` | CV linked from the contact section |
+| `mabel-potrait.jpg` | Hero portrait |
+| `favicon*.png`, `favicon.ico`, `apple-touch-icon.png` | Browser and device icons |
 
-## Before publishing
-Open `script.js` and replace the empty strings in `PORTFOLIO_LINKS`:
-- `linkedin`: your personal LinkedIn profile
-- `cv`: a publicly accessible PDF URL, or add your resume as `cv.pdf` in this folder
-- `docuchat`: the guided DocuChat GitHub repository
-- `groupProject`: the team's AI-powered task management repository
+## Updating links
+All external links live in the `PORTFOLIO_LINKS` object at the top of `script.js`:
 
-Only add real links. The website intentionally does not invent project repository URLs or claim that the group concept is a finished product.
+```js
+const PORTFOLIO_LINKS = {
+  github: "https://github.com/MabelSamuel",
+  linkedin: "https://www.linkedin.com/in/mabel-samuel-2bb9b42a9/",
+  cv: "Mabel_Samuel_AI_Backend_Engineer.pdf",
+  docuchat: "https://github.com/MabelSamuel/docuchat",
+  groupProject: "https://github.com/MabelSamuel/tasklume"
+};
+```
+
+Elements with a `data-link` or `data-repo` attribute pick up their URL from this object. If a value is left empty, the link is disabled rather than pointing somewhere broken.
+
+To replace the CV, add the new PDF to the project folder and update the `cv` value.
 
 ## Run locally
-Open `index.html` in a browser. For a local server, you can use VS Code Live Server or run:
-`python3 -m http.server 8000`
+Open `index.html` in a browser, or serve the folder:
+
+```bash
+python3 -m http.server 8000
+```
+
 Then visit `http://localhost:8000`.
 
 ## Deploy
 ### GitHub Pages
-1. Create a GitHub repository, for example `ai-engineering-portfolio`.
-2. Upload `index.html`, `style.css`, `script.js`, and your CV PDF if using a local file.
-3. In repository Settings → Pages, select deployment from the `main` branch and root folder.
-4. Save and wait for the published URL.
+1. Push to the `main` branch of this repository.
+2. In **Settings → Pages**, choose **Deploy from a branch**, then select `main` and the `/ (root)` folder.
+3. Save and wait for the published URL.
 
-### Netlify
-Drag the project folder into Netlify Drop, or connect the repository in Netlify. Keep all three files in the same published root folder.
